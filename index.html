@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Charger Semangat Reska</title>
+<meta name="claude:search" content="Halaman lucu berbentuk baterai yang diisi dengan cara diketuk. Setiap ketukan memunculkan pesan penyemangat dan emoji beterbangan. Mirip game tap sederhana.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#cfe8ff;--ink:#1d2b53;--card:#fff;--fill:#ffcf33;--btn:#ff5d8f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151d3b;--ink:#eef2ff;--card:#25305a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151d3b;--ink:#eef2ff;--card:#25305a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Baloo 2',system-ui,sans-serif;text-align:center;overflow-x:hidden}
+main{max-width:380px;margin:auto;padding:24px 20px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 4px}
+#muka{font-size:5rem;margin:8px 0}
+.batre{position:relative;height:84px;border:6px solid var(--ink);border-radius:20px;background:var(--card);margin-right:12px}
+.batre::after{content:"";position:absolute;right:-18px;top:20px;width:12px;height:32px;background:var(--ink);border-radius:0 8px 8px 0}
+#isi{height:100%;width:5%;background:var(--fill);border-radius:12px;transition:width .3s}
+#persen{font-size:1.5rem;font-weight:800;margin:8px}
+#pesan{min-height:4.5em;background:var(--card);border-radius:18px;padding:14px;font-size:1.15rem;display:flex;align-items:center;justify-content:center}
+button{font:800 1.3rem 'Baloo 2',system-ui,sans-serif;background:var(--btn);color:#1d2b53;border:0;border-radius:99px;padding:14px 30px;box-shadow:0 6px 0 var(--ink);cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.terbang{position:fixed;font-size:2rem;pointer-events:none;animation:naik 1.2s forwards}
+@keyframes naik{to{transform:translateY(-220px) rotate(40deg);opacity:0}}
+</style>
+</head>
+<body>
+<main>
+<h1>Reska, baterai semangatmu lowbat!</h1>
+<div id="muka" aria-hidden="true">🥱</div>
+<div class="batre"><div id="isi"></div></div>
+<div id="persen">5%</div>
+<p id="pesan" aria-live="polite">Tekan tombolnya buat ngecas. Gratis, nggak perlu colokan.</p>
+<button id="tombol">Cas semangat ⚡</button>
+</main>
+<script>
+const langkah=[
+[20,"😐","Ngecas dimulai. Pelan-pelan aja, nggak ada yang ngejar kok."],
+[35,"🙂","Info penting: kamu tetap lucu walaupun lagi lemes."],
+[50,"😋","Setengah penuh! Sudah makan sama minum belum?"],
+[65,"😌","Capek itu boleh. Istirahat bukan berarti kalah."],
+[80,"😆","Kenapa baterai nggak pernah sombong? Soalnya sering drop."],
+[95,"🥰","Hampir penuh. Tinggal satu bahan rahasia..."],
+[100,"🤩","PENUH! Bahan rahasianya: ada Away yang selalu dukung kamu. 💛 Semangat, Reska!"]];
+let i=0;
+const $=id=>document.getElementById(id);
+$("tombol").onclick=()=>{
+ if(i===langkah.length){i=0;$("isi").style.width="5%";$("persen").textContent="5%";$("muka").textContent="🥱";$("pesan").textContent="Lowbat lagi? Sini dicas lagi.";$("tombol").textContent="Cas semangat ⚡";return}
+ const [p,m,t]=langkah[i++];
+ $("isi").style.width=p+"%";$("persen").textContent=p+"%";$("muka").textContent=m;$("pesan").textContent=t;
+ const r=$("tombol").getBoundingClientRect();
+ for(let n=0;n<(p===100?30:4);n++){
+  const e=document.createElement("span");e.className="terbang";e.textContent=["⚡","💛","✨","🌻"][n%4];
+  e.style.left=Math.random()*90+"%";e.style.top=r.top+Math.random()*40-20+"px";
+  document.body.append(e);setTimeout(()=>e.remove(),1200)}
+ if(p===100)$("tombol").textContent="Cas ulang 🔁";
+};
+</script>
+</body>
+</html>
